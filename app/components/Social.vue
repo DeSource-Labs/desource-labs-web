@@ -1,13 +1,5 @@
 <template>
-  <a
-    class="soc-item"
-    :href="href"
-    :target="target"
-    rel="noopener noreferrer"
-    @click="trackLink"
-    @auxclick.middle="trackLink"
-    @contextmenu="trackLink"
-  >
+  <a class="soc-item" :href="href" :target="target" rel="noopener noreferrer">
     <svg
       stroke-width="2"
       stroke-linecap="round"
@@ -24,8 +16,6 @@
 
 <script setup lang="ts">
 import type { SocialMediaKey } from '~~/shared/types';
-
-const trackLink = useLinkTracking('social');
 
 const props = withDefaults(
   defineProps<{

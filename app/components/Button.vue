@@ -6,9 +6,6 @@
     :is="href ? 'a' : 'button'"
     :class="type"
     :href="href"
-    @click="trackLink"
-    @auxclick.middle="trackLink"
-    @contextmenu="trackLink"
   >
     <slot />
     <div class="button__arrow">
@@ -33,8 +30,6 @@ defineProps<{
   type?: 'primary' | 'secondary' | 'ghost' | 'link';
   href?: string;
 }>();
-
-const trackLink = useLinkTracking('contact');
 </script>
 
 <style scoped lang="scss">
