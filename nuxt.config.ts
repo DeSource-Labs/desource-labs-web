@@ -7,7 +7,20 @@ const config: NuxtConfig = defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
   css: ['~/assets/styles/index.css', '@egjs/vue3-flicking/dist/flicking.css'],
-  modules: ['@nuxt/image', '@nuxtjs/sitemap', 'nuxt-calendly', '@pinia/nuxt'],
+  modules: ['@nuxt/image', '@nuxtjs/sitemap', 'nuxt-calendly', '@pinia/nuxt', '@minihog/nuxt'],
+  minihog: {
+    key: process.env.VITE_POSTHOG_PK || '',
+    host: 'https://eu.i.posthog.com',
+    proxyPath: '/api/_ph',
+    start: 'idle',
+    browser: { pageviews: true, autocapture: true, rageclick: true },
+    webVitals: true,
+    heatmaps: true,
+    replay: true,
+    consoleRecording: true,
+    networkTiming: true,
+    client: { personProfiles: 'identified_only', migratePostHog: true },
+  },
   site: {
     url: meta.url,
     name: 'DeSource Labs',
@@ -20,7 +33,6 @@ const config: NuxtConfig = defineNuxtConfig({
     optimizeDeps: {
       include: [
         '@egjs/vue3-flicking',
-        'posthog-js',
         '@vueuse/core',
         '@egjs/flicking-plugins',
       ],

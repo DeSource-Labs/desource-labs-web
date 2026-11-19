@@ -19,6 +19,7 @@
   "dependencies": {
     "@egjs/flicking-plugins": "^4.8.1",
     "@egjs/vue3-flicking": "^4.17.0",
+    "@minihog/nuxt": "^0.1.0",
     "@nuxt/image": "^2.1.0",
     "@nuxtjs/sitemap": "^8.6.0",
     "@pinia/nuxt": "1.0.2",
@@ -27,7 +28,6 @@
     "nuxt": "^4.5.2",
     "nuxt-calendly": "^0.1.21",
     "pinia": "^4.0.3",
-    "posthog-js": "^1.435.1",
     "vue": "^3.5.43"
   },
   "devDependencies": {
