@@ -2,7 +2,8 @@ packages:
   - .
 
 overrides:
-  glob: ^13.0.6
+  # Archiver 8 still uses minimatch 10 through readdir-glob 3 (GHSA-g3hv-75wg-m249).
+  'archiver@8>readdir-glob': ^4.0.0
 
 allowBuilds:
   '@parcel/watcher': true
