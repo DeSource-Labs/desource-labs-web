@@ -202,7 +202,9 @@ $text-shadow-active: 0 0 30px rgba(167, 139, 250, 0.6);
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--vh-100, 100svh);
+  // The overlay must cover the visible viewport in either toolbar state.
+  height: 100dvh;
+  overflow-y: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -248,6 +250,7 @@ $text-shadow-active: 0 0 30px rgba(167, 139, 250, 0.6);
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-block: auto;
     gap: 2rem;
     padding: 2rem;
   }

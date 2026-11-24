@@ -10,6 +10,7 @@
     "audit:prod": "pnpm audit --prod",
     "check:peers": "pnpm peers check",
     "build": "nuxt build",
+    "test:viewport": "node --test scripts/firefox-viewport.test.mjs",
     "dev": "nuxt dev",
     "dev:host": "nuxt dev --host 0.0.0.0",
     "generate": "nuxt generate",

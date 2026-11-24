@@ -17,7 +17,6 @@ export const useConfigStore = defineStore('config', () => {
   const scrollY = ref(0);
   const isReversedScroll = ref(false);
   const scrollThrottle = ref<number | null>(null);
-  const orientationThrottle = ref<number | null>(null);
 
   const reducedMotionQuery = shallowRef<MediaQueryList>();
 
@@ -37,19 +36,6 @@ export const useConfigStore = defineStore('config', () => {
 
   const updateReducedMotion = () => {
     prefersReducedMotion.value = reducedMotionQuery.value?.matches ?? false;
-  };
-
-  const updateVh = () => {
-    if (orientationThrottle.value) {
-      clearTimeout(orientationThrottle.value);
-    }
-    orientationThrottle.value = window.setTimeout(() => {
-      // Recalculate vh after orientation change
-      const Vh100InPixels = window.innerHeight;
-      const vhInPixels = Vh100InPixels * 0.01;
-      document.documentElement.style.setProperty('--vh-100', `${Vh100InPixels}px`);
-      document.documentElement.style.setProperty('--vh', `${vhInPixels}px`);
-    }, 100);
   };
 
   const detectSectionsVisibility = () => {
@@ -147,13 +133,6 @@ export const useConfigStore = defineStore('config', () => {
     reducedMotionQuery.value = window.matchMedia('(prefers-reduced-motion: reduce)');
     updateReducedMotion();
     reducedMotionQuery.value.addEventListener('change', updateReducedMotion);
-    // Set vh for mobile devices
-    if (isNativeMobile.value) {
-      updateVh();
-      // Update vh on orientation change
-      // `resize` event cannot be used on mobile devices because it fires on scroll in some browsers
-      window.addEventListener('orientationchange', updateVh, { passive: true });
-    }
     // Detect sections & navbar visibility on scroll
     detectSectionsVisibility();
     window.addEventListener('scroll', detectSectionsVisibility, { passive: true });
@@ -162,7 +141,6 @@ export const useConfigStore = defineStore('config', () => {
   };
 
   const destroy = () => {
-    window.removeEventListener('orientationchange', updateVh);
     window.removeEventListener('scroll', detectSectionsVisibility);
     reducedMotionQuery.value?.removeEventListener('change', updateReducedMotion);
   };

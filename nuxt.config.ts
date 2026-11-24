@@ -1,4 +1,5 @@
 import { defineNuxtConfig, type NuxtConfig } from 'nuxt/config';
+import { firefoxViewportBootstrap } from './app/lib/firefox-viewport';
 import { meta } from './shared/utils/meta';
 import { socialMedia } from './shared/utils/consts';
 
@@ -112,6 +113,7 @@ const config: NuxtConfig = defineNuxtConfig({
         { property: 'og:type', content: 'website' },
       ],
       script: [
+        { key: 'firefox-viewport', innerHTML: firefoxViewportBootstrap },
         {
           type: 'application/ld+json',
           innerHTML: JSON.stringify({

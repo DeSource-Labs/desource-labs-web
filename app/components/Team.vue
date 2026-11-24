@@ -122,7 +122,7 @@ const telegram = socialMedia.telegram;
 @media (min-width: 769px) and (min-height: 900px) {
   .team {
     align-content: center;
-    row-gap: clamp(1.5rem, 3vh, 3rem);
+    row-gap: clamp(1.5rem, calc(var(--vh, 1vh) * 3), 3rem);
   }
 }
 @media (max-width: 768px) {

@@ -177,7 +177,7 @@ $footer-height-mobile: 163px;
 @media (min-width: 769px) and (min-height: 900px) {
   .contact {
     justify-content: center;
-    gap: clamp(3rem, 8vh, 7rem);
+    gap: clamp(3rem, calc(var(--vh, 1vh) * 8), 7rem);
 
     &__content {
       margin-top: 0;

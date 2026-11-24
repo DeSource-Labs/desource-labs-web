@@ -131,7 +131,7 @@ const { isVisible, configStore } = useSection('main', {
     grid-area: visual;
     position: relative;
     width: 100%;
-    min-height: 30svh;
+    min-height: calc(var(--vh, 1svh) * 30);
     object-fit: contain;
     object-position: center calc(var(--vh, 1svh) * 20); // footer with metrics
     height: 100%;
@@ -217,7 +217,7 @@ const { isVisible, configStore } = useSection('main', {
 @media (min-width: 769px) and (min-height: 900px) {
   .main {
     align-content: center;
-    row-gap: clamp(1rem, 2vh, 2rem);
+    row-gap: clamp(1rem, calc(var(--vh, 1vh) * 2), 2rem);
 
     &__visual {
       object-position: center;
