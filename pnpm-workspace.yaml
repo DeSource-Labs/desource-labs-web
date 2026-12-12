@@ -2,6 +2,8 @@ packages:
   - .
 
 overrides:
+  # @vercel/nft only uses binary lookup. The node-pre-gyp CLI expects tar 7 (GHSA-7c32-79xj-j3jp).
+  '@mapbox/node-pre-gyp@2.0.3>tar': ^8.1.7
   # Archiver 8 still uses minimatch 10 through readdir-glob 3 (GHSA-g3hv-75wg-m249).
   'archiver@8>readdir-glob': ^4.0.0
 
