@@ -20,20 +20,20 @@
   "dependencies": {
     "@egjs/flicking-plugins": "^4.8.1",
     "@egjs/vue3-flicking": "^4.17.1",
-    "@minihog/nuxt": "^0.1.0",
+    "@minihog/nuxt": "^0.1.1",
     "@nuxt/image": "^2.2.1",
-    "@nuxtjs/sitemap": "^9.1.0",
+    "@nuxtjs/sitemap": "^9.4.0",
     "@pinia/nuxt": "1.0.3",
-    "@vueuse/core": "^15.0.0",
+    "@vueuse/core": "^15.1.0",
     "gsap": "^3.15.1",
-    "nuxt": "^4.6.4",
+    "nuxt": "^4.7.1",
     "nuxt-calendly": "^0.1.21",
     "pinia": "^4.1.0",
-    "vue": "^3.5.45"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@egjs/flicking": "^4.17.1",
-    "sass": "^1.108.2"
+    "sass": "^1.109.0"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.29.0"
 }
